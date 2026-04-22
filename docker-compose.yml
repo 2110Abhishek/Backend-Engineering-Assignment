@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: assignment-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: assignment_user
+      POSTGRES_PASSWORD: assignment_password
+      POSTGRES_DB: assignment_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: assignment-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+
+volumes:
+  pgdata:
+  redisdata:

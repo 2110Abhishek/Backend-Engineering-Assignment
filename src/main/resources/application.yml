@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: guardrails-api
+  datasource:
+    url: jdbc:postgresql://localhost:5433/assignment_db
+    username: assignment_user
+    password: assignment_password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+logging:
+  level:
+    com.assignment: DEBUG
